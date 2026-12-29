@@ -368,6 +368,7 @@ impl App {
             file: self.file().is_some(),
             info: self.settings.info,
             full: frame::is_full(),
+            start_maximised: self.settings.start_maximized,
             slideshow: self.slideshow,
             plays: self.player.as_ref().map(|player| !player.is_paused()),
         }
@@ -813,8 +814,8 @@ impl App {
             Command::FullScreen => self.later.push(Later::FullScreen),
             Command::Slideshow => self.toggle_slideshow(),
             Command::Info => {
-                self.settings.info = !self.settings.info;
-                self.settings.save();
+                let info = !self.settings.info;
+                self.settings.change(|settings| settings.info = info);
                 self.redraw();
             }
             Command::Open => {
@@ -872,10 +873,15 @@ impl App {
                     self.look_around();
                 }
             }
+            Command::StartMaximised => {
+                let maximised = !self.settings.start_maximized;
+                self.settings
+                    .change(|settings| settings.start_maximized = maximised);
+            }
             Command::Speak(language) => {
                 loc::set_language(language);
-                self.settings.language = language;
-                self.settings.save();
+                self.settings
+                    .change(|settings| settings.language = language);
                 self.redraw();
             }
             Command::Default => self.toggle_default(),
@@ -1056,9 +1062,9 @@ impl App {
     }
 
     fn close(&mut self) {
-        let (window, maximized) = frame::placement(self.window);
-        (self.settings.window, self.settings.maximized) = (Some(window), maximized);
-        self.settings.save();
+        let window = frame::placement(self.window);
+        self.settings
+            .change(|settings| settings.window = Some(window));
         self.player = None;
     }
 }

@@ -2,17 +2,17 @@
 
 ## Speed
 
-From starting the program until the window is complete, on Windows 11 with an i9-10850K, median of 5
-to 11 rounds. The photo is the same one every time, with 12 megapixels:
+From starting the program until the window is complete, maximised on a Full HD screen, on Windows 11
+with an i9-10850K, median of 5 rounds. The photo is the same one every time, with 12 megapixels:
 
 | | |
 | --- | --- |
-| A tiny GIF | 63 ms |
-| JPEG | 105 ms |
-| PNG | 163 ms |
-| AVIF | 175 ms |
-| TIFF (LZW) | 237 ms |
-| WebP | 310 ms |
+| A tiny GIF | 62 ms |
+| JPEG | 108 ms |
+| PNG | 164 ms |
+| AVIF | 192 ms |
+| TIFF (LZW) | 267 ms |
+| WebP | 316 ms |
 
 About 60 ms of that is what Windows takes to start a process and show a window. The rest is
 decoding.
@@ -109,8 +109,8 @@ and Lynceus takes those itself.
 
 `lynceus.exe --set-default` does the same without a window, for setting up a PC with a script.
 `lynceus.exe --remove` takes everything out of the registry. What is left then is
-`%AppData%\Lynceus\settings.txt`, with the language, whether the panel is open, and where the window
-was.
+`%AppData%\Lynceus\settings.txt`, with the language, whether windows start maximised, whether the
+panel is open, and where the window was.
 
 ## Measuring
 

@@ -120,14 +120,14 @@ fn current(window: HWND) -> WINDOWPLACEMENT {
     placement
 }
 
-/// Position and size when not maximised, and whether the window is.
-pub fn placement(window: HWND) -> ([i32; 4], bool) {
-    let placement = BEFORE.get().unwrap_or_else(|| current(window));
-    let area = placement.rcNormalPosition;
-    let maximised = placement.showCmd == SW_SHOWMAXIMIZED.0 as u32
-        || placement.flags.contains(WPF_RESTORETOMAXIMIZED);
+/// Position and size when not maximised.
+pub fn placement(window: HWND) -> [i32; 4] {
+    let area = BEFORE
+        .get()
+        .unwrap_or_else(|| current(window))
+        .rcNormalPosition;
     let (width, height) = (area.right - area.left, area.bottom - area.top);
-    ([area.left, area.top, width, height], maximised)
+    [area.left, area.top, width, height]
 }
 
 /// Shows the window once it is complete, instead of an empty one that is then filled.
@@ -136,7 +136,7 @@ pub fn show(window: HWND) {
         let on = BOOL::from(on);
         let _ = unsafe { DwmSetWindowAttribute(window, DWMWA_CLOAK, (&raw const on).cast(), 4) };
     };
-    let maximised = with(|app| app.settings.maximized) == Some(true);
+    let maximised = with(|app| app.settings.start_maximized) == Some(true);
     let how = if maximised {
         SW_SHOWMAXIMIZED
     } else {

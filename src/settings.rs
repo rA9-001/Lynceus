@@ -8,7 +8,9 @@ pub struct Settings {
     pub language: Language,
     /// The normal, not maximised, window in pixels: left, top, width, height.
     pub window: Option<[i32; 4]>,
-    pub maximized: bool,
+    /// Every window starts maximised. Without that, it is as large as the last one was when it
+    /// was not maximised.
+    pub start_maximized: bool,
     /// The panel with everything there is to know about a picture.
     pub info: bool,
 }
@@ -18,7 +20,7 @@ impl Default for Settings {
         Self {
             language: loc::of_windows(),
             window: None,
-            maximized: false,
+            start_maximized: true,
             info: false,
         }
     }
@@ -39,8 +41,17 @@ impl Settings {
         text.map(|text| Self::parse(&text)).unwrap_or_default()
     }
 
+    /// Changes something, here and in the file. Another window may have changed something else
+    /// there in the meantime, and that stays.
+    pub fn change(&mut self, change: impl Fn(&mut Self)) {
+        change(self);
+        let mut saved = Self::load();
+        change(&mut saved);
+        saved.save();
+    }
+
     /// Losing preferences is not worth an error message.
-    pub fn save(&self) {
+    fn save(&self) {
         if let Some(file) = file() {
             let _ = file.parent().map(fs::create_dir_all);
             let _ = fs::write(file, self.to_text());
@@ -57,7 +68,7 @@ impl Settings {
                     let numbers = value.split(' ').map_while(|number| number.parse().ok());
                     s.window = numbers.collect::<Vec<i32>>().try_into().ok();
                 }
-                "maximized" => s.maximized = value == "true",
+                "start_maximized" => s.start_maximized = value == "true",
                 "info" => s.info = value == "true",
                 _ => {}
             }
@@ -74,7 +85,7 @@ impl Settings {
         if let Some(window) = self.window {
             line("window", window.map(|number| number.to_string()).join(" "));
         }
-        line("maximized", self.maximized.to_string());
+        line("start_maximized", self.start_maximized.to_string());
         line("info", self.info.to_string());
         out
     }
@@ -89,10 +100,16 @@ mod tests {
         let settings = Settings {
             language: Language::German,
             window: Some([-1200, 10, 900, 600]),
-            maximized: true,
+            start_maximized: false,
             info: true,
         };
         assert_eq!(Settings::parse(&settings.to_text()), settings);
+    }
+
+    #[test]
+    fn settings_of_version_0_1_start_maximised() {
+        let text = "language = German\nwindow = 1 2 900 600\nmaximized = false\ninfo = false\n";
+        assert!(Settings::parse(text).start_maximized);
     }
 
     #[test]

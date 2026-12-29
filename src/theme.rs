@@ -59,6 +59,11 @@ impl Theme {
         if light == Some(0) { DARK } else { LIGHT }
     }
 
+    /// For what is written on the black of full screen.
+    pub fn on_black() -> Self {
+        DARK
+    }
+
     /// Title bar shadow, menus and dialogs come from Windows and have to be told.
     pub fn apply(&self, window: HWND) {
         let dark = BOOL::from(self.dark);

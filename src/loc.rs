@@ -92,6 +92,8 @@ texts! {
     Pause: "Pause", "Anhalten";
     Play: "Play", "Abspielen";
     Default: "Open pictures with Lynceus", "Bilder mit Lynceus öffnen";
+    Settings: "Settings", "Einstellungen";
+    StartMaximised: "Always start maximised", "Immer maximiert starten";
     Language: "Language", "Sprache";
     About: "Lynceus {0}", "Lynceus {0}";
     Del: "Del", "Entf";

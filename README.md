@@ -45,6 +45,9 @@ anyway*, or build it yourself.
 
 Rotating only changes what you see, not the file.
 
+The window starts maximised. If you would rather have it the size you last gave it, turn off
+**Always start maximised** in the menu `…` under **Settings**.
+
 Pictures follow each other in the order the Windows Explorer has when it sorts by name. Lynceus is
 in English or German, dark or light, like your Windows.
 
@@ -69,16 +72,16 @@ phones.
 
 ## What it costs
 
-With a photo of 12 megapixels, on Windows 11 with an i9-10850K:
+With a photo of 12 megapixels, maximised on a Full HD screen, on Windows 11 with an i9-10850K:
 
 | | |
 | --- | --- |
 | From starting the program until the photo is on display, as a JPEG | 0.11 s |
-| The same photo as PNG, AVIF, WebP | 0.16 s, 0.18 s, 0.31 s |
+| The same photo as PNG, AVIF, WebP | 0.16 s, 0.19 s, 0.32 s |
 | From pressing `→` until the next photo is on display | 0.01 s |
-| Memory (private) with one photo, of which the photo itself takes 47 MB | 70 MB |
-| Memory while going through a folder of them | 145 MB |
-| Memory without a picture | 8 MB |
+| Memory (private) with one photo, of which the photo itself takes 47 MB | 80 MB |
+| Memory while going through a folder of them | 155 MB |
+| Memory without a picture | 12 MB |
 
 While nothing happens, Lynceus takes no processor time at all. Repeat the measurement on your own
 PC, and with other viewers, with [`docs/measure.ps1`](docs/measure.ps1).

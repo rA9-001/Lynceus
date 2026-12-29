@@ -43,6 +43,7 @@ pub enum Command {
     OpenWith,
     Print,
     Reload,
+    StartMaximised,
     Speak(Language),
     Default,
     About,
@@ -120,6 +121,8 @@ pub struct State {
     pub file: bool,
     pub info: bool,
     pub full: bool,
+    /// Every window starts that way.
+    pub start_maximised: bool,
     pub slideshow: bool,
     /// Whether it moves right now, if it can.
     pub plays: Option<bool>,
@@ -190,19 +193,30 @@ pub fn menu(state: State) -> Vec<Entry<Command>> {
             Command::Default,
         ),
         Entry::Menu(
-            t(Text::Language),
+            t(Text::Settings),
             vec![
                 checked(
-                    "English",
+                    t(Text::StartMaximised),
                     "",
-                    is(Language::English),
-                    Command::Speak(Language::English),
+                    state.start_maximised,
+                    Command::StartMaximised,
                 ),
-                checked(
-                    "Deutsch",
-                    "",
-                    is(Language::German),
-                    Command::Speak(Language::German),
+                Entry::Menu(
+                    t(Text::Language),
+                    vec![
+                        checked(
+                            "English",
+                            "",
+                            is(Language::English),
+                            Command::Speak(Language::English),
+                        ),
+                        checked(
+                            "Deutsch",
+                            "",
+                            is(Language::German),
+                            Command::Speak(Language::German),
+                        ),
+                    ],
                 ),
             ],
         ),

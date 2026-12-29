@@ -6,6 +6,7 @@ use crate::{
     format,
     gfx::{Align, Canvas, Color, Font, Rect},
     loc::{Key, t, tf},
+    theme::Theme,
 };
 use windows::Win32::{Graphics::Gdi::HDC, UI::WindowsAndMessaging::IsZoomed};
 
@@ -61,6 +62,15 @@ impl App {
         }
     }
 
+    /// For what is written there. Full screen is black, even if Windows is light.
+    fn page_theme(&self) -> Theme {
+        if frame::is_full() {
+            Theme::on_black()
+        } else {
+            self.theme
+        }
+    }
+
     fn draw_picture(&mut self, canvas: &mut Canvas) {
         let area = self.layout.picture;
         let page = self.page_color();
@@ -94,7 +104,7 @@ impl App {
                 Font::Body,
                 &wide(t(Key::Opening)),
                 line,
-                self.theme.dim,
+                self.page_theme().dim,
                 Align::Centre,
             );
         }
@@ -108,7 +118,7 @@ impl App {
 
     /// A sign with a line below it, and a smaller one.
     fn draw_message(&self, canvas: &mut Canvas, sign: u16, text: &str, more: &[u16]) {
-        let theme = &self.theme;
+        let theme = self.page_theme();
         let mut area = self.layout.picture.inset(self.px(24), 0);
         let height = self.px(150);
         area = area.middle(area.w(), height);
