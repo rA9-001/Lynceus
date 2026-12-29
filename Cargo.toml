@@ -1,0 +1,77 @@
+[package]
+name = "lynceus"
+version = "0.1.0"
+edition = "2024"
+description = "A fast, lightweight image viewer for Windows."
+repository = "https://github.com/rA9-001/Lynceus"
+license = "MIT"
+publish = false
+
+[dependencies]
+dds = "0.2"
+fast_image_resize = { version = "6.2", features = ["rayon"] }
+flashraw = { version = "0.7", default-features = false, features = ["rayon", "simd"] }
+gif = "0.14"
+hayro-jpeg2000 = { version = "0.6", default-features = false, features = ["std", "simd"] }
+image = { version = "0.25", default-features = false, features = ["bmp", "exr", "ff", "hdr", "ico", "pnm", "qoi", "rayon", "tga", "tiff"] }
+image-extras = { version = "0.1", default-features = false, features = ["otb", "pcx", "sgi", "wbmp", "xbm", "xpm"] }
+image-webp = "0.2"
+jxl = "0.8"
+miniz_oxide = "0.8"
+moxcms = "0.9"
+png = "0.18"
+rav1d = { version = "1.1", default-features = false, features = ["bitdepth_8", "bitdepth_16"] }
+rayon = "1"
+resvg = { version = "0.51", default-features = false, features = ["raster-images", "svgz", "system-fonts", "text"] }
+windows-core = "0.62.2"
+zune-heic = "0.5"
+zune-jpeg = "0.5"
+
+[dependencies.windows]
+version = "0.62.2"
+features = [
+    "Win32_Foundation",
+    "Win32_Globalization",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Imaging",
+    "Win32_Media",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_DataExchange",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Ole",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_System_Variant",
+    "Win32_UI_Controls",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+# Build-time only: embeds the icon, the manifest and the version.
+[build-dependencies]
+winresource = "0.1"
+
+# Pictures are too large for code that was not optimised.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
