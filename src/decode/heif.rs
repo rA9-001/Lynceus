@@ -124,7 +124,7 @@ fn crop(pixels: Pixels, content: &[u8]) -> Pixels {
     let fraction = |index: usize| {
         let above = be32(content, index * 8)? as i32;
         let below = be32(content, index * 8 + 4)? as i32;
-        (below != 0).then(|| above as f64 / below as f64)
+        (below != 0).then_some(above as f64 / below as f64)
     };
     let area = |size: u32, length: usize, offset: usize| {
         let length = fraction(length)?;
