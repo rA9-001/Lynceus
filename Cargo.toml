@@ -1,6 +1,6 @@
 [package]
 name = "lynceus"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 description = "A fast, lightweight image viewer for Windows."
 repository = "https://github.com/rA9-001/Lynceus"
